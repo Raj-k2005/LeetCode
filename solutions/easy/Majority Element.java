@@ -3,12 +3,13 @@
             // Language: Java
             // Link: https://leetcode.com/problems/majority-element/
 
-class Solution {
-    public int majorityElement(int[] nums) {
-        //git response push
-        int cand=0;
-        int count=0;
+        //     else{
+        //         count--;
+        //     }
+        // }
+        // return cand;
 
+        
         for(int i=0;i<nums.length;i++){
             if(count==0){
                 cand=nums[i];
@@ -19,3 +20,6 @@ class Solution {
             else{
                 count--;
             }
+        }
+        return cand;
+    }
