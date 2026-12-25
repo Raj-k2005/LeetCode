@@ -3,23 +3,19 @@
             // Language: Java
             // Link: https://leetcode.com/problems/majority-element/
 
-        //     else{
-        //         count--;
-        //     }
-        // }
         // return cand;
 
-        
-        for(int i=0;i<nums.length;i++){
-            if(count==0){
-                cand=nums[i];
-            }
-            if(cand==nums[i]){
-                count++;
-            }
-            else{
-                count--;
+
+        HashMap<Integer, Integer> map = new HashMap<>();
+
+        for (int num : nums) {
+            map.put(num, map.getOrDefault(num, 0) + 1);
+
+            if (map.get(num) > nums.length / 2) {
+                return num;
             }
         }
-        return cand;
+
+        return -1;
     }
+}
