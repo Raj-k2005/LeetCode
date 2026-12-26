@@ -3,13 +3,10 @@
             // Language: Java
             // Link: https://leetcode.com/problems/two-sum-ii---input-array-is-sorted/
 
-class Solution {
-    //apply binary search on the sorted array to reduce the 
-    time complexity
-    //also use two pointer approch to solve the problem 
-    public int[] twoSum(int[] numbers, int target) {
-        int left=0;
-        int right=numbers.length-1;
+        //     }
+        // }
+        // return new int[]{-1, -1};
+
 
         while(left<right){
             int sum=numbers[left]+numbers[right];
@@ -19,3 +16,10 @@ class Solution {
             }
             else if (sum<target){
                 left++;
+            }
+            else{
+                right--;
+            }
+        }
+        return new int[]{-1, -1};
+    }
