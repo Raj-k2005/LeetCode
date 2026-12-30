@@ -3,20 +3,23 @@
             // Language: Java
             // Link: https://leetcode.com/problems/longest-substring-without-repeating-characters/
 
-class Solution {
-    public int lengthOfLongestSubstring(String s) {
-        // //git code repush 
-        // int start=0;
-        // int end=0;
-        // int max_length=0;
+        //     map.put(ch, right);
+        //     maxLen=Math.max(maxLen, right-left+1);
+        // }
+        // return maxLen;
 
-        // List<Character> list=new ArrayList<Character>();
-        // while(end<s.length()){
-        //     if(!list.contains(s.charAt(end))){
-        //         list.add(s.charAt(end));
-        //         end++;
-        //         max_length=Math.max(max_length,list.size());
-        //     }
-        //     else{
-        //         list.remove(Character.valueOf(s.charAt(start)));
-        //         start++;
+             Map<Character, Integer> map=new HashMap<>();
+        int left=0;
+        int maxLen=0;
+
+        for(int right=0;right<s.length();right++){
+            char ch=s.charAt(right);
+
+            if(map.containsKey(ch)){
+                left=Math.max(left, map.get(ch)+1);
+            }
+            map.put(ch, right);
+            maxLen=Math.max(maxLen, right-left+1);
+        }
+        return maxLen;
+    }
