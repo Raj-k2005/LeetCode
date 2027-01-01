@@ -3,13 +3,6 @@
             // Language: Java
             // Link: https://leetcode.com/problems/sort-colors/
 
-class Solution {
-    public void sortColors(int[] nums) {
-        //here we use 3 pointer approch to solve this kind of problem
-        //git repush code 
-        int rs=nums.length;
-        int n=rs;
-        int low=0,mid=0,high=n-1;
         while(mid<=high){
             if(nums[mid]==0){
                 nums[mid]=nums[low];
@@ -20,3 +13,14 @@ class Solution {
             else if(nums[mid]==1){mid++;}
             else{
                 nums[mid]=nums[high];
+        int rs=nums.length;
+        int n=rs;
+        int low=0,mid=0,high=n-1;
+        // }
+        //     }
+                nums[high]=2;
+                high--;
+            }
+        }
+    }
+}
