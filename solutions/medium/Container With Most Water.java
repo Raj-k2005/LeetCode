@@ -3,20 +3,23 @@
             // Language: Java
             // Link: https://leetcode.com/problems/container-with-most-water/
 
-class Solution {
-    public int maxArea(int[] height) {
-        // int p1=0;
-        // int p2=height.length-1;
-        // int maxwater=0;
 
-        // while(p1<p2){
-        //     if(height[p1]<=height[p2]){
-        //         maxwater=Math.max(maxwater, (height[p1]*(p2-p1)));
-        //         p1++;
-        //     }
-        //     else{
-        //         maxwater=Math.max(maxwater,(height[p2]*(p2-p1)));
-        //         p2--;
-        //     }
-        // }
-        // return maxwater;
+
+             int n=height.length;
+        int left=0,right=n-1;
+        int maxArea=0;
+
+        while(left<=right){
+            int h=Math.min(height[left], height[right]);
+            int w=right-left;
+            int area=h*w;
+            maxArea=Math.max(maxArea, area);
+            if(height[left]  <  height[right]){
+                left++;
+            }
+            else{
+                right--;
+            }
+        }
+        return maxArea;
+    }
